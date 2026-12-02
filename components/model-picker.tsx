@@ -166,7 +166,7 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 				setOpen(null);
 				notifySettingsSaved("models");
 			} catch {
-				setError("Could not reach the server — try again.");
+				setError("Não foi possível acessar o servidor — tente novamente.");
 			}
 		},
 		[],
@@ -195,7 +195,7 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 				setSession({ settings: stored?.settings ?? next });
 				setOpen(null);
 			} catch {
-				setError("Could not reach the server — try again.");
+				setError("Não foi possível acessar o servidor — tente novamente.");
 			}
 		},
 		[chatId],
@@ -273,7 +273,7 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 	return (
 		<div ref={containerRef} className="relative flex items-center gap-1.5" data-testid="model-control">
 			<Hint
-				label={effectiveId ? `${effectiveProvider ? `${effectiveProvider}:` : ""}${effectiveId}` : "Model selector"}
+				label={effectiveId ? `${effectiveProvider ? `${effectiveProvider}:` : ""}${effectiveId}` : "Seletor de modelo"}
 				action="open-model-picker"
 				side="bottom"
 			>
@@ -287,7 +287,7 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 				// "Thinking" + its real shortcut via the registry (owner interlude
 				// 2026-09-25): ⇧⇥ cycles the level, so "Thinking (⇧⇥)" —
 				// rebind-live like every Hint suffix.
-				label="Thinking"
+				label="Pensando"
 				action="cycle-thinking"
 				side="bottom"
 			>
@@ -319,10 +319,10 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 						onPick={pickModel}
 						footer={
 							catalog && catalog.models.length === 0
-								? "No models — add a provider key in Keys"
+								? "Nenhum modelo — adicione uma chave em Provedores"
 								: chatId
-									? "This session's model"
-									: "Strong tier — the default for new sessions"
+									? "Modelo desta sessão"
+									: "Nível avançado — o padrão para novas sessões"
 						}
 					/>
 				</MenuShell>
@@ -339,7 +339,7 @@ export function ModelControl({ chatId, onModelChange }: { chatId?: string; onMod
 						levels={catalog ? levels : []}
 						effectiveLevel={effectiveLevel}
 						onPick={(level) => apply(effectiveProvider ?? "", effectiveId ?? "", level as ThinkingLevel)}
-						empty={catalog ? (effectiveId ? `${prettyModel(effectiveId)} has no thinking levels.` : "Pick a model first.") : "Loading…"}
+						empty={catalog ? (effectiveId ? `${prettyModel(effectiveId)} não tem níveis de raciocínio.` : "Escolha um modelo primeiro.") : "Carregando…"}
 						footer="Levels this model actually supports"
 					/>
 					{error && <div className="mt-1 text-destructive">{error}</div>}

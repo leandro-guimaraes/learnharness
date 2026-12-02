@@ -27,7 +27,7 @@ export function mountGallery(container: HTMLElement, ctx: PluginFrontendContext,
     let lastCallback = "none";
     const show = readout(body, "pickers");
     let thinkingPicker: PluginWidgetHandle<ThinkingProps>;
-    const modelPicker = life.widget(ui.mountModelPicker(example(body, "model-picker", "Model"), {
+    const modelPicker = life.widget(ui.mountModelPicker(example(body, "model-picker", "Modelo"), {
       value: model, onChange(value) {
         if (life.signal.aborted) return;
         model = value; thinking = undefined; lastCallback = "model.onChange (thinking cleared)";
@@ -131,13 +131,13 @@ export function mountGallery(container: HTMLElement, ctx: PluginFrontendContext,
     const badges = row(body);
     for (const [id, props] of [
       ["neutral", { text: "Neutral" }],
-      ["green", { text: "Tests passed", color: "#22c55e" }],
-      ["red", { text: "Tests failed", color: "#ef4444" }],
+      ["green", { text: "Testes aprovados", color: "#22c55e" }],
+      ["red", { text: "Testes reprovados", color: "#ef4444" }],
       ["amber", { text: "With hints", color: "#f59e0b" }],
     ] as const) {
       life.widget(ui.mountBadge(example(badges, `badge-${id}`), props, { signal: life.signal }));
     }
-    button(ui, body, life, "button-disabled", { label: "Disabled", disabled: true, onClick() { throw new Error("Disabled example must not run"); } });
+    button(ui, body, life, "button-disabled", { label: "Desativado", disabled: true, onClick() { throw new Error("Disabled example must not run"); } });
     const actions = row(body);
     button(ui, actions, life, "button-async", { label: "Start async example", onClick() {
       if (pending || life.signal.aborted) return;

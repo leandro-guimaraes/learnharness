@@ -86,9 +86,9 @@ import { NativeSubscriptionBackgroundAccess } from "./subscription-connections";
 /** One slot's display identity — the tier's roster as the row hint rides
  *  with the resolved default (owner: the hint ALWAYS names the default). */
 const SLOT_META: Record<ModelSlotName, { label: string; roster: string }> = {
-	strong: { label: "Strong", roster: "The main model for your sessions" },
-	cheap: { label: "Cheap", roster: "The assistants that research, build demos, and grade your work" },
-	vision: { label: "Vision", roster: "The assistants that draw and read PDFs" },
+	strong: { label: "Avançado", roster: "O modelo principal das suas sessões" },
+	cheap: { label: "Econômico", roster: "Os assistentes que pesquisam, criam demonstrações e avaliam suas respostas" },
+	vision: { label: "Visão", roster: "Os assistentes que desenham e leem PDFs" },
 };
 
 /** The owner's final toggleable-tool list (confirm with the user before
@@ -96,11 +96,11 @@ const SLOT_META: Record<ModelSlotName, { label: string; roster: string }> = {
 export const TOGGLE_TOOLS = ["research", "demo", "visual", "pdf"] as const;
 
 const CATALOG_REFRESH_MESSAGES: Record<ModelCatalogRefreshOutcome | "pending" | "failed", string> = {
-	pending: "Refreshing…",
-	updated: "Model catalog updated.",
-	unchanged: "No catalog changes found.",
-	"no-providers": "No configured providers support catalog refresh.",
-	failed: "Could not refresh. Your current catalog is still available.",
+	pending: "Atualizando…",
+	updated: "Catálogo de modelos atualizado.",
+	unchanged: "Nenhuma alteração no catálogo.",
+	"no-providers": "Nenhum provedor configurado permite atualizar o catálogo.",
+	failed: "Não foi possível atualizar. Seu catálogo atual continua disponível.",
 };
 
 function ModelCatalogRefreshRow() {
@@ -111,12 +111,12 @@ function ModelCatalogRefreshRow() {
 		try { setState(await refreshRemoteModelCatalog()); }
 		catch { setState("failed"); }
 	}
-	return <SettingsRow label="Model catalog" testid="model-catalog-refresh-row" hint={
+	return <SettingsRow label="Catálogo de modelos" testid="model-catalog-refresh-row" hint={
 		<span role="status" className={state === "failed" ? "text-destructive" : undefined}>
-			{state ? CATALOG_REFRESH_MESSAGES[state] : "Check Pi for new models"}
+			{state ? CATALOG_REFRESH_MESSAGES[state] : "Consultar novos modelos no Pi"}
 		</span>
 	}>
-		<Button type="button" variant="outline" size="icon-sm" aria-label="Refresh model catalog" title="Refresh model catalog" aria-busy={pending}
+		<Button type="button" variant="outline" size="icon-sm" aria-label="Atualizar catálogo de modelos" title="Atualizar catálogo de modelos" aria-busy={pending}
 			disabled={pending} onClick={() => void refresh()}>
 			<RefreshCw aria-hidden="true" className={pending ? "animate-spin" : undefined} />
 		</Button>
@@ -180,7 +180,7 @@ export function composeWorkerRequestConcurrency(
 		delete next.workerRequestConcurrency;
 		return { ok: true, settings: next };
 	}
-	const invalid = { ok: false as const, error: "Enter a positive, safely representable whole number." };
+	const invalid = { ok: false as const, error: "Informe um número inteiro positivo dentro do limite suportado." };
 	const concurrency = Number(draft);
 	if (!Number.isSafeInteger(concurrency) || concurrency <= 0) return invalid;
 	// Preserve native decimal/exponent syntax, but check fractional digits
@@ -276,9 +276,9 @@ export interface PromptSection {
  *  Pure — exported for tests. */
 export function sectionedSegments(view: PromptView): PromptSection[] {
 	const agents = [
-		{ id: "teacher", label: "Teacher" },
-		{ id: "prober", label: "Prober" },
-		{ id: "practice", label: "Practice" },
+		{ id: "teacher", label: "Professor" },
+		{ id: "prober", label: "Avaliador diagnóstico" },
+		{ id: "practice", label: "Prática" },
 	] as const;
 	const shared = new Map<string, SegmentInfo>();
 	for (const { id } of agents) {
@@ -290,7 +290,7 @@ export function sectionedSegments(view: PromptView): PromptSection[] {
 		...agents.map(({ id, label }) => ({ id, label, segments: view[id].filter((s) => !s.shared) })),
 		{
 			id: "shared",
-			label: "Shared",
+			label: "Compartilhado",
 			segments: [...shared.values()].map((segment) => {
 				const users = agents.filter(({ id }) => view[id].some((s) => s.path === segment.path)).map(({ label }) => label);
 				const usage = users.length > 1 ? `${users.slice(0, -1).join(", ")} and ${users.at(-1)}` : users[0];
@@ -585,7 +585,7 @@ export function AgentSection({
 		>
 			<span>{label}</span>
 			<span className="text-muted-foreground">
-				{live === null ? (active && <span aria-hidden>✓</span>) : live ? <span aria-hidden>✓ key</span> : <span aria-hidden>· no key</span>}
+				{live === null ? (active && <span aria-hidden>✓</span>) : live ? <span aria-hidden>✓ chave</span> : <span aria-hidden>· sem chave</span>}
 			</span>
 		</button>
 	);
@@ -601,15 +601,15 @@ export function AgentSection({
 
 	return (
 		<>
-			<SettingsGroup label="Models" testid="group-models">
+			<SettingsGroup label="Modelos" testid="group-models">
 				<button
 					type="button"
 					data-testid="models-advanced"
 					aria-expanded={advancedModels}
 					onClick={() => { setAdvancedModels(!advancedModels); setOpenMenu(null); }}
 					className="mb-1 self-start text-xs text-muted-foreground hover:text-foreground"
-				>{advancedModels ? "Hide advanced settings" : "Show advanced settings"}</button>
-				{catalogFailed && <p role="alert" className="text-xs text-error">Model catalog could not be loaded. Check the connection and retry. <button type="button" className="underline" onClick={refreshCatalog}>Retry</button></p>}
+				>{advancedModels ? "Ocultar configurações avançadas" : "Mostrar configurações avançadas"}</button>
+				{catalogFailed && <p role="alert" className="text-xs text-error">Não foi possível carregar o catálogo de modelos. Verifique a conexão e tente novamente. <button type="button" className="underline" onClick={refreshCatalog}>Tentar novamente</button></p>}
 				{MODEL_SLOTS.map((slot) => {
 					const override = models?.[slot];
 					const modelId = override?.model?.id ?? "";
@@ -646,7 +646,7 @@ export function AgentSection({
 									value={modelId ? prettyModel(modelId) : ""}
 									hint={modelId ? `${provider}:${modelId}` : undefined}
 									emptyLabel="—"
-									ariaLabel={`${SLOT_META[slot].label} model`}
+									ariaLabel={`Modelo ${SLOT_META[slot].label}`}
 									testid={`slot-model-${slot}`}
 									open={thisMenuOpen === "model"}
 									onClick={() => setOpenMenu(thisMenuOpen === "model" ? null : { target: slot, kind: "model" })}
@@ -658,7 +658,7 @@ export function AgentSection({
 									// what the engine build runs). Display-only until a pick writes.
 									value={thinking || (chosen ? defaultOrderLevel(levels) : "")}
 									emptyLabel="—"
-									ariaLabel={`${SLOT_META[slot].label} thinking`}
+									ariaLabel={`Raciocínio ${SLOT_META[slot].label}`}
 									testid={`slot-thinking-${slot}`}
 									open={thisMenuOpen === "thinking"}
 									onClick={() => setOpenMenu(thisMenuOpen === "thinking" ? null : { target: slot, kind: "thinking" })}
@@ -709,8 +709,8 @@ export function AgentSection({
 											}}
 											footer={
 												catalog && catalog.length === 0
-													? "No models — add a provider key in Keys"
-													: "Runs every agent of this tier"
+													? "Nenhum modelo — adicione uma chave em Provedores"
+													: "Executa todos os agentes deste nível"
 											}
 										/>
 									</MenuShell>
@@ -741,8 +741,8 @@ export function AgentSection({
 				})}
 				<ModelCatalogRefreshRow />
 				<SettingsRow
-					label="Concurrent worker requests"
-					hint="Maximum simultaneous background-worker model requests. Direct conversations are not limited."
+					label="Solicitações simultâneas de agentes auxiliares"
+					hint="Máximo de solicitações simultâneas dos agentes em segundo plano. As conversas diretas não são limitadas."
 					testid="worker-request-concurrency-row"
 				>
 					<div
@@ -753,7 +753,7 @@ export function AgentSection({
 							// as an empty value. It is INVALID, not a blank reset.
 							if (event.target instanceof HTMLInputElement && event.target.validity.badInput) {
 								event.stopPropagation();
-								setWorkerConcurrencyError("Enter a positive, safely representable whole number.");
+								setWorkerConcurrencyError("Informe um número inteiro positivo dentro do limite suportado.");
 							}
 						}}
 					>
@@ -763,7 +763,7 @@ export function AgentSection({
 							step={1}
 							value={String(agent?.workerRequestConcurrency ?? "")}
 							placeholder={String(resolvedAgent.workerRequestConcurrency)}
-							ariaLabel="Concurrent worker requests"
+							ariaLabel="Solicitações simultâneas de agentes auxiliares"
 							testid="input-worker-request-concurrency"
 							onCommit={(value) => {
 								const next = composeWorkerRequestConcurrency(agent, value);
@@ -776,7 +776,7 @@ export function AgentSection({
 				</SettingsRow>
 			</SettingsGroup>
 
-			<SettingsGroup label="Tools" testid="group-tools">
+			<SettingsGroup label="Ferramentas" testid="group-tools">
 				{/* The prober's graph tools (wave 7, owner ruling 2026-09-23):
 				    FIRST row of the group — its subject is the map, its
 				    mechanism is agent capability, so it lives in Tools but
@@ -788,15 +788,15 @@ export function AgentSection({
 					const graphOn = graph?.enabled ?? true;
 					return (
 						<SettingsRow
-							label="Graph tools"
-							hint={graphOn ? "Lets the tutor consult your knowledge map between sessions" : "Graph is disabled"}
+							label="Ferramentas do grafo"
+							hint={graphOn ? "Permite ao tutor consultar seu mapa de conhecimento entre sessões" : "O grafo está desativado"}
 							testid="graph-tools-row"
 							dimmed={!graphOn}
 						>
 							<Toggle
 								checked={agent?.graphTools?.enabled ?? true}
 								disabled={!graphOn}
-								label="graph tools"
+								label="ferramentas do grafo"
 								onChange={(on) => onSectionChange(composeGraphTools(agent, on))}
 							/>
 						</SettingsRow>
@@ -810,12 +810,12 @@ export function AgentSection({
 					const free = agent?.tools?.explain === true;
 					return (
 						<SettingsRow
-							label="Quizzing"
-							hint="How both tutors check your understanding"
+							label="Perguntas de avaliação"
+							hint="Como os tutores verificam sua compreensão"
 							testid="quiz-mechanics-row"
 						>
-							<SettingsSegmentedControl label="Quizzing mechanics" testidPrefix="quiz-mechanics"
-								options={[{ value: "choice", label: "Multiple choice" }, { value: "free", label: "Free recall" }]}
+							<SettingsSegmentedControl label="Mecânica das avaliações" testidPrefix="quiz-mechanics"
+								options={[{ value: "choice", label: "Múltipla escolha" }, { value: "free", label: "Resposta livre" }]}
 								value={free ? "free" : "choice"} onChange={(next) => onSectionChange(composeQuizMechanics(agent, next))} />
 						</SettingsRow>
 					);
@@ -823,7 +823,7 @@ export function AgentSection({
 				{TOGGLE_TOOLS.map((id) => (
 					<SettingsRow
 						key={id}
-						label={`Tool: ${id}`}
+						label={`Ferramenta: ${id}`}
 						testid={`tool-row-${id}`}
 					>
 						<Toggle
@@ -839,29 +839,29 @@ export function AgentSection({
 					const effectiveAgent = fileAccessError ? { ...agent, fileAccess: { restricted: true, folders } } : agent;
 					const addFolder = () => {
 						const next = folderInput.trim();
-						if (!isFolderEntry(next)) { setFolderError("Enter an absolute path or ~/folder."); return; }
+						if (!isFolderEntry(next)) { setFolderError("Informe um caminho absoluto ou ~/pasta."); return; }
 						if (!folders.includes(next)) onSectionChange(composeAddFolder(effectiveAgent, next));
 						setFolderInput("");
 						setFolderError(null);
 					};
 					return (
 						<div data-testid="file-access-row" className="flex flex-col gap-2">
-							<SettingsRow label="File access" hint={!restricted
-								? "Broad local source access, except protected locations"
-								: folders.length ? "Only listed folders and subfolders."
-									: "Restricted: no folders allowed. Add a folder to enable access."}>
+							<SettingsRow label="Acesso a arquivos" hint={!restricted
+								? "Acesso amplo a fontes locais, exceto locais protegidos"
+								: folders.length ? "Somente as pastas listadas e suas subpastas."
+									: "Restrito: nenhuma pasta permitida. Adicione uma pasta para habilitar o acesso."}>
 								<div className="flex items-center gap-2 text-xs">
-									<span>Restrict to listed folders</span>
-									<Toggle checked={restricted} label="Restrict to listed folders" onChange={(on) => onSectionChange(composeFileRestriction(effectiveAgent, on))} />
+									<span>Restringir às pastas listadas</span>
+									<Toggle checked={restricted} label="Restringir às pastas listadas" onChange={(on) => onSectionChange(composeFileRestriction(effectiveAgent, on))} />
 								</div>
 							</SettingsRow>
 							{fileAccessError && <p role="alert" data-testid="file-access-config-error" className="text-xs text-error">{fileAccessError}</p>}
 							<div className="flex gap-2 pl-3">
-								<input value={folderInput} aria-label="Allowed folder path" data-testid="file-access-add" placeholder="Absolute path or ~/folder"
+								<input value={folderInput} aria-label="Caminho da pasta permitida" data-testid="file-access-add" placeholder="Caminho absoluto ou ~/pasta"
 									onChange={(event) => { setFolderInput(event.target.value); setFolderError(null); }}
 									onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addFolder(); } }}
 									className="min-w-0 flex-1 rounded-sm border border-border bg-background px-2 py-1 font-ui text-xs" />
-								<button type="button" data-testid="file-access-add-button" disabled={!folderInput.trim()} onClick={addFolder} className="rounded-sm border border-border px-2 text-xs disabled:opacity-40">Add folder</button>
+								<button type="button" data-testid="file-access-add-button" disabled={!folderInput.trim()} onClick={addFolder} className="rounded-sm border border-border px-2 text-xs disabled:opacity-40">Adicionar pasta</button>
 							</div>
 							{folderError && <p role="alert" data-testid="file-access-input-error" className="pl-3 text-xs text-error">{folderError}</p>}
 							{folders.map((folder) => (
@@ -869,7 +869,7 @@ export function AgentSection({
 									<span title={folder} className="min-w-0 truncate font-ui text-muted-foreground">{folder}</span>
 									<button type="button" aria-label={`Remove ${folder}`} data-testid="file-access-remove"
 										onClick={() => onSectionChange(composeRemoveFolder(effectiveAgent, folder))}
-										className="rounded-sm px-1.5 text-muted-foreground hover:text-foreground">Remove</button>
+										className="rounded-sm px-1.5 text-muted-foreground hover:text-foreground">Remover</button>
 								</div>
 							))}
 						</div>
@@ -881,7 +881,7 @@ export function AgentSection({
 					const open = openMenu?.target === "search";
 					return (
 						<SettingsRow
-							label="Search engine"
+							label="Mecanismo de busca"
 							hint={search?.reason ?? undefined}
 							testid="search-engine-row"
 							dimmed={!anyKey}
@@ -890,7 +890,7 @@ export function AgentSection({
 								<MenuTrigger
 									value={SEARCH_ENGINES.find(({ id }) => id === engine)?.label ?? ""}
 									emptyLabel="Automatic"
-									ariaLabel="Search engine"
+									ariaLabel="Mecanismo de busca"
 									testid="search-engine-trigger"
 									open={open}
 									onClick={() => setOpenMenu(open ? null : { target: "search", kind: "engine" })}
@@ -923,9 +923,9 @@ export function AgentSection({
 				})()}
 			</SettingsGroup>
 
-			<SettingsGroup label="Context" testid="group-context">
+			<SettingsGroup label="Contexto" testid="group-context">
 				<SettingsRow
-					label="Compaction threshold"
+					label="Limite de compactação"
 					hint={`${resolvedCompaction.thresholdTokens} tok`}
 					testid="compaction-row-threshold"
 				>
@@ -933,7 +933,7 @@ export function AgentSection({
 						type="number"
 						value={String(compaction?.thresholdTokens ?? "")}
 						placeholder={String(resolvedCompaction.thresholdTokens)}
-						ariaLabel="compaction threshold"
+						ariaLabel="limite de compactação"
 						testid="input-compaction-threshold"
 						onCommit={(v) => {
 							// Empty = factory default (the budget row's discipline):
@@ -954,24 +954,24 @@ export function AgentSection({
 					/>
 				</SettingsRow>
 				<SettingsRow
-					label="Include reasoning in token estimates (OpenAI Responses only)"
-					hint="Use saved output-token usage to account for replayed reasoning on matching OpenAI Responses models. Off uses the original text-based estimate."
+					label="Incluir raciocínio nas estimativas de tokens (somente OpenAI Responses)"
+					hint="Usa o consumo salvo de tokens de saída para contabilizar o raciocínio reenviado em modelos compatíveis com OpenAI Responses. Desativado, usa a estimativa original baseada em texto."
 					testid="compaction-row-reasoning"
 				>
 					<Toggle
-						label="Include reasoning in token estimates (OpenAI Responses only)"
+						label="Incluir raciocínio nas estimativas de tokens (somente OpenAI Responses)"
 						checked={resolvedCompaction.includeReasoning}
 						onChange={(includeReasoning) => onCompactionChange({ ...compaction, includeReasoning })}
 					/>
 				</SettingsRow>
 			</SettingsGroup>
 
-			<SettingsGroup label="System prompts" testid="group-prompts">
-				<p className="text-xs text-muted-foreground">Use the switch to choose between the default and your saved override.</p>
+			<SettingsGroup label="Instruções do sistema" testid="group-prompts">
+				<p className="text-xs text-muted-foreground">Use o interruptor para escolher entre o padrão e sua versão personalizada salva.</p>
 				{promptListStatus !== "ready" && <div className="flex items-center gap-2">
-					{promptListStatus === "failed" ? <p role="alert" className="text-xs text-error">Couldn't load prompt segments.</p> :
-						<p role="status" className="text-xs text-muted-foreground">{prompts ? "Refreshing prompt segments…" : "Loading prompt segments…"}</p>}
-					<Button type="button" size="xs" variant="outline" onClick={() => void readPrompts()}>Retry</Button>
+					{promptListStatus === "failed" ? <p role="alert" className="text-xs text-error">Não foi possível carregar os segmentos de instruções.</p> :
+						<p role="status" className="text-xs text-muted-foreground">{prompts ? "Atualizando segmentos de instruções…" : "Carregando segmentos de instruções…"}</p>}
+					<Button type="button" size="xs" variant="outline" onClick={() => void readPrompts()}>Tentar novamente</Button>
 				</div>}
 				{prompts && (
 					<div className="flex flex-col gap-4">
@@ -984,7 +984,7 @@ export function AgentSection({
 								</p>
 								{section.segments.map((info) => <PromptSegmentRow key={info.path}
 									path={info.path} usageHint={info.usageHint} hasOverride={info.overrideText !== null} enabled={info.enabled}
-									busy={promptListStatus !== "ready"} switching={switchPending} error={switchError === info.path ? "Couldn't switch prompt versions." : undefined}
+									busy={promptListStatus !== "ready"} switching={switchPending} error={switchError === info.path ? "Não foi possível trocar as versões das instruções." : undefined}
 									onView={row => setOpenSegment({ info, mode: "view", row })}
 									onEdit={row => setOpenSegment({ info, mode: "edit", row })}
 									onToggle={(on) => void switchSegment(info.path, on)}

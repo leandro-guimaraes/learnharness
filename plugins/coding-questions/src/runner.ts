@@ -7,7 +7,7 @@ const TIMEOUT_MS = 30_000;
 const OUTPUT_LIMIT = 64 * 1024;
 
 function checkAbort(signal?: AbortSignal): void {
-  if (signal?.aborted) throw new DOMException("Test run aborted", "AbortError");
+  if (signal?.aborted) throw new DOMException("Execução dos testes interrompida", "AbortError");
 }
 
 function capture() {
@@ -71,7 +71,7 @@ async function observeProcess(
     });
   } catch (error) {
     checkAbort(signal);
-    return result("error", null, `Could not launch test process: ${errorMessage(error)}`);
+    return result("error", null, `Não foi possível iniciar o processo de testes: ${errorMessage(error)}`);
   }
 
   return new Promise<CodingTestResult>((resolve, reject) => {
@@ -112,10 +112,10 @@ async function observeProcess(
         try {
           await terminate();
           checkAbort(signal);
-          if (timedOut) resolve(result("error", exitCode, "Test process exceeded the 30 second timeout"));
-          else if (launchError) resolve(result("error", null, `Could not launch test process: ${launchError.message}`));
+          if (timedOut) resolve(result("error", exitCode, "O processo de testes excedeu o limite de 30 segundos"));
+          else if (launchError) resolve(result("error", null, `Não foi possível iniciar o processo de testes: ${launchError.message}`));
           else if (exitSignal !== null) resolve(result("error", exitCode, `Test process terminated by signal ${exitSignal}`));
-          else if (exitCode === null) resolve(result("error", null, "Test process exited without an exit code"));
+          else if (exitCode === null) resolve(result("error", null, "O processo de testes terminou sem um código de saída"));
           else resolve(result(exitCode === 0 ? "passed" : "failed", exitCode));
         } catch (error) { reject(error); }
         finally { signal?.removeEventListener("abort", onAbort); }

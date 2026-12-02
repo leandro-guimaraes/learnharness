@@ -1,5 +1,5 @@
 // Library-wide scheduling summaries, rendered only from the backend snapshot.
-const states = [['new', 'New'], ['learning', 'Learning'], ['review', 'Review'], ['relearning', 'Relearning']];
+const states = [['new', 'Novas'], ['learning', 'Aprendendo'], ['review', 'Revisão'], ['relearning', 'Reaprendendo']];
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const count = value => Number.isFinite(value) && value > 0 ? value : 0;
 function element(tag, className, text) {
@@ -20,20 +20,20 @@ function dateLabels(day) {
   // Day keys are civil dates, not UTC timestamps. Local noon also avoids DST gaps.
   const date = new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]), 12);
   return {
-    weekday: date.toLocaleDateString(undefined, { weekday: 'short' }),
-    date: date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-    full: date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }),
+    weekday: date.toLocaleDateString("pt-BR", { weekday: 'short' }),
+    date: date.toLocaleDateString("pt-BR", { month: 'short', day: 'numeric' }),
+    full: date.toLocaleDateString("pt-BR", { weekday: 'short', month: 'short', day: 'numeric' }),
   };
 }
 
 export function mountDashboard({ container, signal }) {
-  const root = element('section', 'fc-dashboard'); root.setAttribute('aria-label', 'Spaced repetition');
-  const heading = element('h2', 'fc-dashboard-heading', 'Spaced repetition');
-  const loading = element('p', 'fc-muted', 'Loading statistics…'); loading.setAttribute('role', 'status');
-  const stateTitle = element('h3', '', 'Current states');
+  const root = element('section', 'fc-dashboard'); root.setAttribute('aria-label', "Repetição espaçada");
+  const heading = element('h2', 'fc-dashboard-heading', "Repetição espaçada");
+  const loading = element('p', 'fc-muted', "Carregando estatísticas…"); loading.setAttribute('role', 'status');
+  const stateTitle = element('h3', '', "Estados atuais");
   const stateBar = element('div', 'fc-state-bar'); stateBar.setAttribute('aria-hidden', 'true');
   const legend = element('ul', 'fc-state-legend');
-  const stateCaption = element('p', 'fc-chart-caption', 'Active propositions with at least one cue.');
+  const stateCaption = element('p', 'fc-chart-caption', "Proposições ativas com pelo menos um cartão.");
   const charts = element('div', 'fc-chart-grid');
   root.append(heading, loading, stateTitle, stateBar, legend, stateCaption, charts);
   const stateNodes = states.map(([key, label]) => {
@@ -51,8 +51,8 @@ export function mountDashboard({ container, signal }) {
     scroll.append(svg); figure.append(chartTitle, scroll, element('figcaption', 'fc-chart-caption', caption)); charts.append(figure);
     return { title, svg };
   }
-  const due = chart('due', 'Scheduled due', 'Current scheduled due dates.');
-  const activity = chart('activity', 'Scheduled reviews', 'Scheduled review ratings recorded each day.');
+  const due = chart('due', "Revisões agendadas", "Datas atuais das revisões agendadas.");
+  const activity = chart('activity', "Revisões agendadas", "Avaliações de revisões agendadas registradas a cada dia.");
   let disposed = false;
   function renderChart(chart, values, kind, width) {
     const rows = Array.isArray(values) ? values : [];
@@ -63,8 +63,8 @@ export function mountDashboard({ container, signal }) {
     for (const [index, row] of rows.entries()) {
       const labels = dateLabels(row.day);
       const special = kind === 'due' && row.day === null ? 'Overdue' : (kind === 'due' && index === 1) || (kind === 'activity' && index === rows.length - 1) ? 'Today' : '';
-      const label = special || (kind === 'due' ? labels.weekday : labels.date);
-      const detail = special || labels.full, value = count(row.count);
+      const label = ({ Overdue: "Atrasadas", Today: "Hoje" })[special] || (kind === 'due' ? labels.weekday : labels.date);
+      const detail = ({ Overdue: "Atrasadas", Today: "Hoje" })[special] || labels.full, value = count(row.count);
       descriptions.push(`${detail}: ${value}`);
       const group = svgElement('g', { 'data-day': row.day ?? 'overdue' });
       const x = step * (index + .5), height = Math.max(1, value / maximum * 104);
@@ -77,7 +77,7 @@ export function mountDashboard({ container, signal }) {
       if (kind === 'due' && !special) dateText.append(svgElement('tspan', { class: 'fc-chart-date', x, dy: 15 }, labels.date));
       group.append(dateText); chart.svg.append(group);
     }
-    const accessible = `${chart.title}: ${descriptions.length ? descriptions.join('; ') : 'No data available.'}`;
+    const accessible = `${chart.title}: ${descriptions.length ? descriptions.join('; ') : "Nenhum dado disponível."}`;
     chart.svg.setAttribute('aria-label', accessible);
   }
   function update(statistics) {

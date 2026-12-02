@@ -38,7 +38,7 @@ function validateResult(result) {
     if (!Array.isArray(fact.cards) || !fact.cards.length) fail('Each fact needs at least one card.');
     for (const card of fact.cards) {
       object(card, ['question', 'answer'], 'Card');
-      nonblank(card.question, 'Question'); nonblank(card.answer, 'Answer');
+      nonblank(card.question, 'Question'); nonblank(card.answer, "Resposta");
       const question = card.question.trim();
       if (questions.has(question)) fail('Duplicate question; propose a distinct useful cue.');
       questions.add(question);
@@ -70,7 +70,7 @@ const estimate = prompt => Math.ceil(Buffer.byteLength(instructions + JSON.strin
 function prepareFileChunks(options) {
   const { name, markdown } = validateFileInput(options);
   const { chunkBudget, ranges } = options;
-  if (!Number.isSafeInteger(chunkBudget) || chunkBudget < 1) fail('Input budget must be a positive safe whole number.');
+  if (!Number.isSafeInteger(chunkBudget) || chunkBudget < 1) fail("O limite de entrada deve ser um número inteiro positivo válido.");
   const boundary = offset => !(offset > 0 && offset < markdown.length && high(markdown.charCodeAt(offset - 1)) && low(markdown.charCodeAt(offset)));
   if (ranges !== undefined && !Array.isArray(ranges)) fail('Source ranges must be an array.');
   const spans = ranges === undefined ? [{ start: 0, end: markdown.length }] : ranges.map(range => {

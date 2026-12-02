@@ -33,37 +33,37 @@ export const AUTH_KEYS: readonly AuthKeyInfo[] = [
 	{
 		id: "DEEPGRAM_API_KEY",
 		label: "Deepgram",
-		description: "Speech-to-text key for dictation — needs ≥ Member permission in the Deepgram console to mint tokens.",
+		description: "Chave de transcrição para ditado — precisa de permissão Member ou superior no Deepgram para emitir tokens.",
 		docsUrl: "https://console.deepgram.com/",
 	},
 	{
 		id: "TAVILY_API_KEY",
 		label: "Tavily",
-		description: "Web-search engine for the researcher sub-agent (AI-native search API). Setting the key activates it — no engine toggle needed.",
+		description: "Mecanismo de busca para o agente pesquisador. Adicionar a chave ativa o serviço.",
 		docsUrl: "https://app.tavily.com/",
 	},
 	{
 		id: "BRAVE_API_KEY",
 		label: "Brave Search",
-		description: "Web-search engine for the researcher sub-agent — the alternative to Tavily. Setting the key activates it.",
+		description: "Mecanismo de busca para o pesquisador, como alternativa ao Tavily. Adicionar a chave ativa o serviço.",
 		docsUrl: "https://brave.com/search/api/",
 	},
 	{
 		id: "EXA_API_KEY",
 		label: "Exa",
-		description: "Web-search engine for the researcher. Search requests use your Exa account and its pricing.",
+		description: "Mecanismo de busca para o pesquisador. As buscas usam sua conta Exa e os preços do serviço.",
 		docsUrl: "https://dashboard.exa.ai/api-keys",
 	},
 	{
 		id: "FIRECRAWL_API_KEY",
 		label: "Firecrawl",
-		description: "Web-search engine for the researcher sub-agent — an alternative to Tavily and Brave. Setting the key activates it.",
+		description: "Mecanismo de busca para o pesquisador, como alternativa ao Tavily e Brave. Adicionar a chave ativa o serviço.",
 		docsUrl: "https://www.firecrawl.dev/app/api-keys",
 	},
 	{
 		id: "OLLAMA_API_KEY",
 		label: "Ollama",
-		description: "Hosted web search at ollama.com — requires an Ollama API key. Setting it activates search, not local models.",
+		description: "Busca hospedada em ollama.com — requer uma chave de API Ollama. Ativa a busca, não os modelos locais.",
 		docsUrl: "https://ollama.com/settings/keys",
 	},
 ] as const;

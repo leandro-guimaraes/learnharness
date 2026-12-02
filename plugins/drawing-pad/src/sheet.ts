@@ -24,9 +24,9 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
   toolbar.setAttribute("role", "group");
   const viewport = document.createElement("div"); viewport.className = "drawing-pad-viewport";
   viewport.tabIndex = -1; viewport.dataset.pluginInitialFocus = "";
-  viewport.setAttribute("role", "group"); viewport.setAttribute("aria-label", "Drawing sheet");
+  viewport.setAttribute("role", "group"); viewport.setAttribute("aria-label", "Folha de desenho");
   const paper = document.createElement("div"); paper.className = "drawing-pad-paper";
-  const background = document.createElement("img"); background.alt = "Frozen question reference";
+  const background = document.createElement("img"); background.alt = "Referência fixa da pergunta";
   background.className = "drawing-pad-background"; background.draggable = false;
   const canvas = document.createElement("canvas"); canvas.className = "drawing-pad-ink";
   canvas.setAttribute("aria-label", "Draw with a mouse or pen; pan with Hand or a right mouse drag");
@@ -44,7 +44,7 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
   let ink: CanvasRenderingContext2D | undefined;
   const inkContext = () => {
     ink ??= canvas.getContext("2d", { willReadFrequently: true }) ?? undefined;
-    if (!ink) throw new Error("Could not create the drawing canvas.");
+    if (!ink) throw new Error("Não foi possível criar a tela de desenho.");
     return ink;
   };
   let view: { width: number; height: number; pixelRatio: number; origin: { x: number; y: number } } | undefined;
@@ -62,9 +62,9 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
       ...(icon ? { icon, iconOnly: true } : {}) }, { signal });
     buttons.push(handle); return handle;
   };
-  const pen = toolButton("Pen", () => sheets.setTool(state, "pen"), PEN);
-  const eraser = toolButton("Eraser", () => sheets.setTool(state, "eraser"), ERASER);
-  const hand = toolButton("Hand", () => sheets.setTool(state, "hand"), HAND);
+  const pen = toolButton("Caneta", () => sheets.setTool(state, "pen"), PEN);
+  const eraser = toolButton("Borracha", () => sheets.setTool(state, "eraser"), ERASER);
+  const hand = toolButton("Mão", () => sheets.setTool(state, "hand"), HAND);
   const commitHistory = (strokes: Stroke[]) => sheets.update(state, strokes);
   const editable = () => !disposed && !signal.aborted && !preparing && !failure && !!state.draft && pointerId === undefined;
   const canUseEditingShortcuts = () => {
@@ -77,8 +77,8 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
   const undoHistory = () => { if (canUndo()) commitHistory(state.draft!.strokes.slice(0, -1)); };
   const togglePenEraser = () => { if (editable()) sheets.setTool(state, state.tool === "pen" ? "eraser" : "pen"); };
   const selectHand = () => { if (editable()) sheets.setTool(state, "hand"); };
-  const undo = toolButton("Undo", undoHistory, UNDO);
-  const clear = toolButton("Clear", () => { if (pointerId === undefined && state.draft) commitHistory([]); });
+  const undo = toolButton("Desfazer", undoHistory, UNDO);
+  const clear = toolButton("Limpar", () => { if (pointerId === undefined && state.draft) commitHistory([]); });
   const sent = new Map<PluginWidgetHandle<PluginButtonProps>, Partial<PluginButtonProps>>();
   const setButton = (handle: PluginWidgetHandle<PluginButtonProps>, props: Pick<PluginButtonProps, "variant" | "disabled">) => {
     const last = sent.get(handle);
@@ -88,7 +88,7 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
   const renderChrome = () => {
     if (disposed) return;
     const draft = state.draft;
-    toolbar.setAttribute("aria-label", `Drawing tools. ${state.tool === "pen" ? "Pen" : state.tool === "eraser" ? "Eraser" : "Hand"} selected.`);
+    toolbar.setAttribute("aria-label", `Drawing tools. ${state.tool === "pen" ? "Caneta" : state.tool === "eraser" ? "Borracha" : "Mão"} selected.`);
     setButton(pen, { variant: state.tool === "pen" ? "secondary" : "outline", disabled: preparing || !!failure });
     setButton(eraser, { variant: state.tool === "eraser" ? "secondary" : "outline", disabled: preparing || !!failure });
     setButton(hand, { variant: state.tool === "hand" ? "secondary" : "outline", disabled: preparing || !!failure });
@@ -98,7 +98,7 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
     canvas.style.cursor = panDrag ? "grabbing" : state.tool === "hand" ? "grab" : "default";
     status.hidden = !preparing && !failure;
     status.setAttribute("role", failure ? "alert" : "status");
-    status.textContent = failure ?? (preparing ? "Preparing drawing sheet…" : "");
+    status.textContent = failure ?? (preparing ? "Preparando folha de desenho…" : "");
     paper.hidden = !draft || preparing || !!failure;
   };
   const layout = (): boolean => {
@@ -315,7 +315,7 @@ export function mountSheet(container: HTMLElement, ctx: PluginFrontendContext, s
       sheets.create(state, { ...sheet, reference: content, palette });
     } catch (error) {
       if (!disposed && !signal.aborted) {
-        preparing = false; failure = `Could not prepare the drawing background. ${error instanceof Error ? error.message : ""} Close and reopen Draw to try again.`;
+        preparing = false; failure = `Não foi possível preparar o fundo do desenho. ${error instanceof Error ? error.message : ""} Close and reopen Draw to try again.`;
         render();
       }
     } finally { referenceMount?.dispose(); reference?.remove(); }

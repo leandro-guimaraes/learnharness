@@ -13,7 +13,7 @@ export interface SubmissionInterceptorRegistration {
 export function orderSubmissionInterceptors(a: SubmissionInterceptorRegistration, b: SubmissionInterceptorRegistration): number {
 	return (b.interceptor.priority ?? 0) - (a.interceptor.priority ?? 0) || (a.pluginId < b.pluginId ? -1 : a.pluginId > b.pluginId ? 1 : 0) || (a.interceptor.id < b.interceptor.id ? -1 : a.interceptor.id > b.interceptor.id ? 1 : 0);
 }
-const aborted = () => new DOMException("Submission preparation canceled", "AbortError");
+const aborted = () => new DOMException("Preparação do envio cancelada", "AbortError");
 function abortable<T>(value: T | PromiseLike<T>, signal: AbortSignal): Promise<T> {
 	if (signal.aborted) return Promise.reject(aborted());
 	return new Promise((resolve, reject) => {
@@ -98,19 +98,19 @@ export class SubmissionAttempt {
 				open = false;
 				if (this.signal.aborted || !owner.isCurrent() || !this.current()) { this.cancel(); throw aborted(); }
 				owner.report(error); this.cancel();
-				throw new Error(`Could not prepare submission (${owner.pluginName}): ${error instanceof Error ? error.message : String(error)}. Your input has been kept.`);
+				throw new Error(`Não foi possível preparar o envio (${owner.pluginName}): ${error instanceof Error ? error.message : String(error)}. Sua entrada foi preservada.`);
 			}
 		}
 		this.check(); return result;
 	}
 	preparationFailure(error: unknown): Error {
 		const message = error instanceof Error ? error.message : String(error);
-		if (message.startsWith("Could not prepare submission (")) return error as Error;
+		if (message.startsWith("Não foi possível preparar o envio (")) return error as Error;
 		if (this.lastOwner) {
 			this.lastOwner.report(error);
-			return new Error(`Could not prepare submission (${this.lastOwner.pluginName}): ${message}. Your input has been kept.`);
+			return new Error(`Não foi possível preparar o envio (${this.lastOwner.pluginName}): ${message}. Sua entrada foi preservada.`);
 		}
-		return new Error(`${message}${message.includes("Your input has been kept.") ? "" : ". Your input has been kept."}`);
+		return new Error(`${message}${message.includes("Sua entrada foi preservada.") ? "" : ". Sua entrada foi preservada."}`);
 	}
 	/** Freeze observer registration before the first POST. */
 	deliver() { this.check(); this.phase = "delivering"; this.changed(); }

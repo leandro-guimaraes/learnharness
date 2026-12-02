@@ -38,7 +38,7 @@ import { PathText } from "@/components/file-path-chip";
  *  every row through the disclosure store. */
 
 export function ThinkingBlock({
-	label = "YOUR THINKING",
+	label = "SEU RACIOCÍNIO",
 	text,
 	images,
 	testId,

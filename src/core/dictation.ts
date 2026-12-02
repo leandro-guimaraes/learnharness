@@ -71,10 +71,13 @@ const NOVA_3_LANGUAGES = [
 export type DictationLanguage = "multi" | (typeof NOVA_3_LANGUAGES)[number][1][number];
 
 export const DICTATION_LANGUAGES: readonly { code: DictationLanguage; label: string }[] = [
-	{ code: "multi", label: "Multilingual" },
+	{ code: "multi", label: "Multilíngue" },
 	...NOVA_3_LANGUAGES.flatMap(([name, codes]) =>
-		codes.map((code, i) => ({ code, label: i === 0 ? name : `${name} (${code})` })),
-	).sort((a, b) => a.label.localeCompare(b.label, "en")),
+		codes.map((code, i) => {
+			const translated = new Intl.DisplayNames(["pt-BR"], { type: "language" }).of(code) ?? name;
+			return { code, label: i === 0 ? translated : `${translated} (${code})` };
+		}),
+	).sort((a, b) => a.label.localeCompare(b.label, "pt-BR")),
 ];
 
 export function isDictationLanguage(value: unknown): value is DictationLanguage {

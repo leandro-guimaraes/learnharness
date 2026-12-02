@@ -7,10 +7,10 @@ import { Toggle } from "./controls";
 
 export function claudeCodeStatusLabel(status: ClaudeCodeStatus | null): string {
 	switch (status?.state) {
-		case "not-found": return "Not found";
-		case "meets-minimum": return `Version ${status.version} · meets minimum`;
-		case "update-required": return `Version ${status.version} · update required`;
-		default: return "Version could not be checked";
+		case "not-found": return "Não encontrado";
+		case "meets-minimum": return `Versão ${status.version} · versão compatível`;
+		case "update-required": return `Versão ${status.version} · atualização necessária`;
+		default: return "Não foi possível verificar a versão";
 	}
 }
 
@@ -32,7 +32,7 @@ export function ClaudeCodeInstallationStatus() {
 		setLoaded(false);
 		try {
 			const response = await fetch("/api/settings", { cache: "no-store", signal: controller.signal });
-			if (!response.ok) throw new Error("settings unavailable");
+			if (!response.ok) throw new Error("configurações indisponíveis");
 			const body = await response.json() as { settings: UserSettings | null };
 			if (!controller.signal.aborted) {
 				setEnabled(body.settings?.claudeCode?.enabled === true);
@@ -40,7 +40,7 @@ export function ClaudeCodeInstallationStatus() {
 				setError(null);
 			}
 		} catch {
-			if (!controller.signal.aborted) setError("Could not load Claude Code settings.");
+			if (!controller.signal.aborted) setError("Não foi possível carregar as configurações do Claude Code.");
 		}
 	}, []);
 	useEffect(() => {
@@ -58,15 +58,15 @@ export function ClaudeCodeInstallationStatus() {
 		try {
 			const response = await fetch("/api/settings/claudeCode", { method: "PUT", headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ enabled: next }), signal: controller.signal });
-			if (!response.ok) throw new Error("settings write failed");
+			if (!response.ok) throw new Error("falha ao salvar configurações");
 			const body = await response.json() as { settings: UserSettings };
-			if (typeof body.settings?.claudeCode?.enabled !== "boolean") throw new Error("invalid settings response");
+			if (typeof body.settings?.claudeCode?.enabled !== "boolean") throw new Error("resposta de configurações inválida");
 			if (!controller.signal.aborted) {
 				setEnabled(body.settings.claudeCode.enabled);
 				notifySettingsSaved("claudeCode");
 			}
 		} catch {
-			if (!controller.signal.aborted) setError("Could not save Claude Code settings.");
+			if (!controller.signal.aborted) setError("Não foi possível salvar as configurações do Claude Code.");
 		} finally {
 			if (!controller.signal.aborted) setSaving(false);
 		}
@@ -80,11 +80,11 @@ export function ClaudeCodeInstallationStatus() {
 		setBusy(true);
 		try {
 			const response = await fetch("/api/claude-code", { cache: "no-store", signal: controller.signal, headers: { "x-learnharness-claude-code": "1" } });
-			if (!response.ok) throw new Error("status unavailable");
+			if (!response.ok) throw new Error("estado indisponível");
 			const value = await response.json() as ClaudeCodeStatus;
 			if (!["not-found", "meets-minimum", "update-required", "version-unchecked"].includes(value.state)
 				|| value.minimumVersion !== CLAUDE_CODE_MINIMUM_VERSION
-				|| (value.version !== null && (typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version)))) throw new Error("invalid status");
+				|| (value.version !== null && (typeof value.version !== "string" || !/^\d+\.\d+\.\d+$/.test(value.version)))) throw new Error("estado inválido");
 			if (!controller.signal.aborted) setStatus(value);
 		} catch {
 			if (!controller.signal.aborted) setStatus(null);
@@ -107,11 +107,11 @@ export function ClaudeCodeInstallationStatus() {
 		{enabled && <>
 			<div className="flex flex-wrap items-center gap-3">
 				<span role="status" className="text-xs text-muted-foreground">{busy ? "Checking…" : claudeCodeStatusLabel(status)}</span>
-				<Button type="button" size="xs" variant="outline" className="cursor-pointer disabled:cursor-not-allowed" disabled={busy} onClick={() => void refresh()} data-testid="claude-code-check-again">Check again</Button>
+				<Button type="button" size="xs" variant="outline" className="cursor-pointer disabled:cursor-not-allowed" disabled={busy} onClick={() => void refresh()} data-testid="claude-code-check-again">Verificar novamente</Button>
 			</div>
-			<p className="text-xs leading-relaxed text-muted-foreground"><strong className="font-medium">Install and authenticate Claude Code in your terminal, then select a Claude Code model here.</strong> LearnHarness starts it when needed—no background process required.</p>
-			<p className="text-xs leading-relaxed text-muted-foreground">Checks installation/version only—not authentication, model access, or quota. Claude Code controls billing. Requires v{CLAUDE_CODE_MINIMUM_VERSION}+. <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">Setup ↗</a></p>
-			<p className="text-xs leading-relaxed text-muted-foreground">Verify AI claims independently—they may be inaccurate, incomplete, misleading, or outdated.</p>
+			<p className="text-xs leading-relaxed text-muted-foreground"><strong className="font-medium">Instale e autentique o Claude Code no terminal e selecione um modelo Claude Code aqui.</strong> O LearnHarness o inicia quando necessário — não é preciso manter um processo em segundo plano.</p>
+			<p className="text-xs leading-relaxed text-muted-foreground">Verifica apenas a instalação e a versão — não autenticação, acesso a modelos ou cota. O Claude Code controla a cobrança. Requer v{CLAUDE_CODE_MINIMUM_VERSION}+. <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">Configuração ↗</a></p>
+			<p className="text-xs leading-relaxed text-muted-foreground">Verifique as afirmações da IA de forma independente — elas podem estar incorretas, incompletas, enganosas ou desatualizadas.</p>
 		</>}
 	</div>;
 }

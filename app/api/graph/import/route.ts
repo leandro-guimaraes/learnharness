@@ -62,18 +62,18 @@ async function readNotesFile(file: File): Promise<NotesFile> {
 	if (!IMPORT_EXTENSIONS.test(file.name)) return { kind: "refused", error: UNSUPPORTED_TYPE_MESSAGE };
 	const bytes = new Uint8Array(await file.arrayBuffer());
 	if (!PDF_MAGIC.every((byte, i) => bytes[i] === byte)) {
-		if (bytes.subarray(0, 8192).includes(0)) return { kind: "refused", error: "This file isn't plain text." };
+		if (bytes.subarray(0, 8192).includes(0)) return { kind: "refused", error: "Este arquivo não é texto simples." };
 		return { kind: "notes", text: new TextDecoder().decode(bytes) };
 	}
 	const pdf = await convertPdf(bytes, MAX_PDF_PAGES);
 	switch (pdf.kind) {
 		case "unreadable":
-			return { kind: "refused", error: "Could not open this PDF." };
+			return { kind: "refused", error: "Não foi possível abrir este PDF." };
 		case "too-long":
-			return { kind: "refused", error: "Too long. Max 1,000 pages." };
+			return { kind: "refused", error: "Muito longo. Máximo de 1.000 páginas." };
 		case "converted": {
 			const text = joinPages(pdf.pages);
-			if (!text) return { kind: "refused", error: "OCR not supported yet." };
+			if (!text) return { kind: "refused", error: "OCR ainda não é suportado." };
 			const skipped = pdf.pages.filter((page) => page.kind === "image-only").length;
 			const omission = skipped > 0 ? ` Skipped ${skipped} image-only ${skipped === 1 ? "page" : "pages"}; OCR is not supported.` : "";
 			return { kind: "notes", text, notice: `Scanned pages may have errors.${omission}` };
@@ -88,12 +88,12 @@ export async function POST(request: Request) {
 	} catch (err) {
 		const oversized = err instanceof FormBodyLimitError;
 		return Response.json({ results: [] as ImportResult[], error: oversized
-			? "Import request is too large. Select fewer files."
+			? "A importação é muito grande. Selecione menos arquivos."
 			: "Could not read the upload. It may be incomplete; please select the files again." }, { status: oversized ? 413 : 400 });
 	}
 	const files = form.getAll("files").filter((f): f is File => f instanceof File);
 	if (files.reduce((total, file) => total + file.size, 0) > MAX_IMPORT_BYTES) {
-		return Response.json({ results: [] as ImportResult[], error: "Too big. Max 25 MB." }, { status: 413 });
+		return Response.json({ results: [] as ImportResult[], error: "Muito grande. Máximo de 25 MB." }, { status: 413 });
 	}
 	if (files.length === 0) {
 		return Response.json({ results: [] as ImportResult[], error: "no files" }, { status: 400 });

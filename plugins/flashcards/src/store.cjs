@@ -58,7 +58,7 @@ function openStore(directory) {
     if (error.code !== 'ENOENT') throw new Error(`Could not read Flashcards data: ${error.message}`);
     state = { version: 1, revision: 0, settings: defaults(), decks: [], propositions: {}, reviews: [], batches: [] };
   }
-  if (state.version !== 1 || !Number.isSafeInteger(state.revision) || !Array.isArray(state.decks) || !Array.isArray(state.reviews) || !Array.isArray(state.batches) || !state.propositions || !state.settings) throw new Error('Unsupported or invalid Flashcards data. No data was changed.');
+  if (state.version !== 1 || !Number.isSafeInteger(state.revision) || !Array.isArray(state.decks) || !Array.isArray(state.reviews) || !Array.isArray(state.batches) || !state.propositions || !state.settings) throw new Error("Dados dos cartões de estudo inválidos ou incompatíveis. Nenhum dado foi alterado.");
   const migrated = structuredClone(state);
   if (migrate(migrated)) {
     migrated.revision++;
@@ -67,7 +67,7 @@ function openStore(directory) {
   }
   const sourceFile = id => {
     if (typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error('Invalid file source ID.');
-    return path.join(directory, 'sources', `${id}.md`);
+    return path.join(directory, "sources", `${id}.md`);
   };
   return {
     get: () => state,

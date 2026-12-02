@@ -11,9 +11,9 @@ export function PluginSettingsPage({ plugin }: { plugin: FrontendPlugin }) {
 	const name = info.manifest?.name ?? info.id;
 	return <SettingsSection title={name} testid={`section-plugin-${info.id}`}>
 		{plugin.error && <p role="alert" className="break-words text-xs text-destructive">{plugin.error}</p>}
-		{plugin.phase === "loading" ? <p role="status" className="text-xs text-muted-foreground">Loading plugin settings…</p>
-			: plugin.phase === "error" ? !plugin.error && <p role="alert" className="text-xs text-destructive">Plugin settings could not be loaded.</p>
-				: !settings ? <p className="text-xs text-muted-foreground">No settings available.</p>
+		{plugin.phase === "loading" ? <p role="status" className="text-xs text-muted-foreground">Carregando configurações do plugin…</p>
+			: plugin.phase === "error" ? !plugin.error && <p role="alert" className="text-xs text-destructive">Não foi possível carregar as configurações do plugin.</p>
+				: !settings ? <p className="text-xs text-muted-foreground">Nenhuma configuração disponível.</p>
 					: typeof settings === "function" ? <PluginMountPoint pluginId={info.id} mount={settings} label={`${name} settings`} />
 						: <PluginSettingsRows schema={settings} />}
 	</SettingsSection>;

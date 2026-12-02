@@ -26,7 +26,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
 	}
 	try {
 		const result = await prepareAndSteerChat(id, input);
-		if (result === "stale") return Response.json({ code: "submission-stale", error: "The live submission target changed. Your input has been kept." }, { status: 412 });
+		if (result === "stale") return Response.json({ code: "submission-stale", error: "O destino do envio mudou. Sua entrada foi preservada." }, { status: 412 });
 		if (result === "settled") return Response.json({ error: "no live turn to steer" }, { status: 409 });
 		return Response.json({ ok: true });
 	} catch (err) {

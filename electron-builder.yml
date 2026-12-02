@@ -9,7 +9,7 @@
 #   - signed + notarized since 2026-10-08 (Developer ID Application cert in
 #     the login keychain; notary credentials in the LH_NOTARY keychain
 #     profile; the profile + team env vars are baked into desktop:dist).
-appId: com.learnharness.LearnHarness
+appId: com.learnharness.LearnHarness.ptbr
 productName: LearnHarness
 directories:
   output: dist
@@ -157,12 +157,15 @@ win:
     - target: nsis
       arch:
         - x64
-  artifactName: "${productName}-${version}-${arch}-setup.${ext}"
+  artifactName: "${productName}-${version}-pt-BR-${arch}-setup.${ext}"
   # Unsigned Windows release (owner ruling): preserve icon/version metadata,
   # skip signing, and do not require a publisher signature for updates.
   signExecutable: false
   verifyUpdateCodeSignature: false
 nsis:
+  installerLanguages:
+    - pt_BR
+  language: "1046"
   oneClick: true
   perMachine: false
 linux:

@@ -9,7 +9,7 @@ export function boundTexError(message: string): string {
 }
 
 export function texErrorMessage(error: unknown, source: string): string {
-  const message = error instanceof Error ? error.message : "TeX rendering failed.";
+  const message = error instanceof Error ? error.message : "Falha na renderização TeX.";
   const log = error && typeof error === "object" && "texLog" in error && typeof error.texLog === "string" ? error.texLog : "";
   const lines = log.slice(0, 4096).split(/\r\n|[\r\n]/);
   const first = lines.findIndex(line => line.startsWith("! "));

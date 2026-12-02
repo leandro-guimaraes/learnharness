@@ -16,7 +16,7 @@ export function activate(ctx: PluginBackendContext): () => void {
   }
   let disposed = false;
   const assertActive = () => {
-    if (disposed || ctx.signal.aborted) throw new Error("Drawing Pad is disabled.");
+    if (disposed || ctx.signal.aborted) throw new Error("O bloco de desenho está desativado.");
   };
   const get = ctx.handle("get-settings", () => { assertActive(); return { ...settings }; });
   const poses = ctx.handle("get-session-poses", input => {

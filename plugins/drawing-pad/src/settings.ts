@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({ revision: 0,
 
 export function imageScaleError(value: unknown): string | undefined {
   return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100
-    ? undefined : "Enter a percentage greater than 0 and at most 100.";
+    ? undefined : "Informe uma porcentagem maior que 0 e menor ou igual a 100.";
 }
 export function parseImageScale(value: unknown): number {
   const error = imageScaleError(value);
@@ -22,7 +22,7 @@ export function parseImageScaleChange(value: unknown): number {
 
 export function colorError(value: unknown): string | undefined {
   return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
-    ? undefined : "Use a six-digit hex color, for example #facc15.";
+    ? undefined : "Use uma cor hexadecimal de seis dígitos, por exemplo #facc15.";
 }
 export function parseColor(value: unknown): string {
   const error = colorError(value);
@@ -30,7 +30,7 @@ export function parseColor(value: unknown): string {
   return (value as string).toLowerCase();
 }
 export function parseSettings(value: unknown): Settings {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Invalid Drawing Pad settings.");
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Configurações do bloco de desenho inválidas.");
   const input = value as Record<string, unknown>;
   if (Object.keys(input).some(key => key !== "revision" && key !== "darkInkColor" && key !== "lightInkColor" && key !== "imageScale") ||
     !Number.isSafeInteger(input.revision) || (input.revision as number) < 0) throw new Error("Invalid Drawing Pad settings revision.");

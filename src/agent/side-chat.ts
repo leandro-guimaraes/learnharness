@@ -1,3 +1,4 @@
+import { withPortugueseInstructions } from "./locale.ts";
 /**
  * The SIDE-QUESTION model call: #487's tool-less streamed generation,
  * using the session's conversation model. No agent loop, no tools, and no
@@ -117,7 +118,7 @@ export async function streamSideAnswer(opts: {
 	// which a side question must never do.
 	const sessionId = opts.chatId && opts.engine.model.provider !== CLAUDE_CODE_PROVIDER ? opts.chatId : undefined;
 	try {
-		const stream = backgroundCaptureStream(opts.engine.streamFn, capture)(opts.engine.model, normalizeContext({ systemPrompt: opts.instructions, messages, tools: [] }), {
+		const stream = backgroundCaptureStream(opts.engine.streamFn, capture)(opts.engine.model, normalizeContext({ systemPrompt: withPortugueseInstructions(opts.instructions), messages, tools: [] }), {
 			signal: opts.signal,
 			reasoning: opts.engine.level === "off" ? undefined : opts.engine.level,
 			...(sessionId ? { sessionId } : {}),

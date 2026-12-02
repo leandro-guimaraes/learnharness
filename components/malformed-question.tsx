@@ -12,10 +12,10 @@ export function MalformedQuestion({ onRetry, disabled, reason }: {
 }) {
 	return (
 		<div data-testid="malformed-question" className="my-2 rounded-xl border border-dashed bg-card/60 p-3 text-sm text-muted-foreground">
-			<p>This question could not be displayed.{onRetry ? " Retry it or send a message to continue." : ""}</p>
+			<p>Não foi possível exibir esta pergunta.{onRetry ? " Tente novamente ou envie uma mensagem para continuar." : ""}</p>
 			{onRetry && <Button type="button" variant="outline" size="xs" className="mt-2" disabled={disabled}
-				title={reason ?? "Requests a replacement from the model."} data-testid="retry-malformed-question" onClick={onRetry}>
-				Retry question
+				title={reason ?? "Solicita uma nova pergunta ao modelo."} data-testid="retry-malformed-question" onClick={onRetry}>
+				Tentar pergunta novamente
 			</Button>}
 			{reason && <p className="mt-1 text-xs">{reason}</p>}
 		</div>

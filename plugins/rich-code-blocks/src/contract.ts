@@ -15,7 +15,7 @@ export const LANGUAGES: Record<Family, Language> = {
   chemicalStructures: "smiles", musicalNotation: "abc", technicalDiagrams: "tikz",
 };
 export const LABELS: Record<Family, string> = {
-  chemicalStructures: "Chemical structures", musicalNotation: "Musical notation", technicalDiagrams: "Technical diagrams",
+  chemicalStructures: "Estruturas químicas", musicalNotation: "Notação musical", technicalDiagrams: "Diagramas técnicos",
 };
 export const INSTRUCTIONS: Record<Family, string> = {
   chemicalStructures: "For chemical structures, use a smiles fenced code block containing one SMILES molecule. Write explanations outside the block; do not author raw SVG.",
@@ -65,5 +65,5 @@ export function checkSource(language: Language, source: string): void {
 }
 
 export function checkSvgSize(svg: string): void {
-  if (new TextEncoder().encode(svg).byteLength > SVG_LIMIT) throw new Error("Rendered SVG exceeds the 2 MiB limit.");
+  if (new TextEncoder().encode(svg).byteLength > SVG_LIMIT) throw new Error("O SVG renderizado excede o limite de 2 MiB.");
 }

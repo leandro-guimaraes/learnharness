@@ -68,7 +68,7 @@ export function mountTreeDemo(ui: PluginUi, body: HTMLElement, life: Scope): voi
   const minimum = element("div"); minimum.style.minWidth = "36rem";
   viewport.append(minimum);
   tree = life.widget(ui.mountTree(minimum, {
-    label: "Directory example", header: "Name", rows: rows(), columns: [
+    label: "Directory example", header: "Nome", rows: rows(), columns: [
       { key: "kind", header: "Kind", width: 56 },
       { key: "state", header: "State", width: 80 },
     ],

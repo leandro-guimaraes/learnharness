@@ -28,7 +28,7 @@ import type { Phase3 } from "@/src/core";
 const CHIP_LABEL: Record<Phase3, string> = {
 	probe: "Probing",
 	plan: "Planning",
-	teach: "Teaching",
+	teach: "Ensino",
 };
 
 /** The header label: the phase as a quiet flat tag (owner,

@@ -3,10 +3,10 @@
 import type { CacheRetention } from "@earendil-works/pi-ai";
 
 const OPTIONS = [
-	{ value: undefined, compact: "default", label: "Pi default", description: "Leave the option unset. Pi’s normal behavior and environment override apply." },
-	{ value: "none", compact: "not requested", label: "Don’t request caching", description: "Pass Pi’s native none preference. Providers may still cache automatically." },
-	{ value: "short", compact: "short", label: "Short retention", description: "Pass Pi’s native short preference. The duration depends on the provider and model." },
-	{ value: "long", compact: "long", label: "Long retention", description: "Pass Pi’s native long preference. Cache-write costs may be higher." },
+	{ value: undefined, compact: "default", label: "Padrão do Pi", description: "Deixa a opção sem definir. Aplica o comportamento normal do Pi e as configurações do ambiente." },
+	{ value: "none", compact: "não solicitado", label: "Não solicitar cache", description: "Envia a preferência nativa none do Pi. Os provedores ainda podem usar cache automaticamente." },
+	{ value: "short", compact: "short", label: "Retenção curta", description: "Envia a preferência nativa short do Pi. A duração depende do provedor e do modelo." },
+	{ value: "long", compact: "long", label: "Retenção longa", description: "Envia a preferência nativa long do Pi. Os custos de gravação no cache podem ser maiores." },
 ] as const;
 
 export function cacheRetentionLabel(value: CacheRetention | undefined): string {
@@ -19,8 +19,8 @@ export function CacheRetentionMenu({ value, onPick }: {
 }) {
 	return <>
 		<div className="border-b border-border px-2 pb-2">
-			<p className="text-card-foreground">Cache retention</p>
-			<p className="mt-1 text-muted-foreground">Controls the cache-retention preference sent to Pi. Support and duration depend on the provider and model. This does not guarantee a cache hit.</p>
+			<p className="text-card-foreground">Retenção do cache</p>
+			<p className="mt-1 text-muted-foreground">Controla a preferência de retenção de cache enviada ao Pi. O suporte e a duração dependem do provedor e do modelo. Isso não garante o uso do cache.</p>
 		</div>
 		{OPTIONS.map((option) => <button
 			key={option.value ?? "default"}

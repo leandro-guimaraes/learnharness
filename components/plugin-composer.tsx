@@ -42,7 +42,7 @@ function useAbortDictation(signal: AbortSignal | undefined, cancel: () => void) 
 		return () => signal?.removeEventListener("abort", cancel);
 	}, [signal, cancel]);
 }
-const reportDefault = (error: unknown) => console.error("Plugin UI callback failed", error);
+const reportDefault = (error: unknown) => console.error("Falha na ação da interface do plugin", error);
 function run(callback: () => void | Promise<void>, report: (error: unknown) => void) {
 	try { void Promise.resolve(callback()).catch(report); } catch (error) { report(error); }
 }

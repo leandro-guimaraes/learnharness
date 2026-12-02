@@ -1,10 +1,10 @@
 {
   "apiVersion": 1,
   "id": "rich-code-blocks",
-  "name": "Rich code blocks",
+  "name": "Blocos de código avançados",
   "version": "0.1.0",
   "minAppVersion": "0.4.1",
-  "description": "Static chemical structures, musical notation and technical diagrams from SMILES, ABC and TikZ code blocks.",
+  "description": "Exiba estruturas químicas, notação musical e diagramas técnicos nas aulas.",
   "main": "main.js",
   "backend": "backend.cjs",
   "styles": "styles.css"

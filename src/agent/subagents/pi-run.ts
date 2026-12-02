@@ -1,3 +1,4 @@
+import { withPortugueseInstructions } from "../locale.ts";
 import { Agent, type AgentEvent, type AgentMessage, type AgentTool } from "@earendil-works/pi-agent-core";
 import type { AssistantMessage, ToolResultMessage, Usage } from "@earendil-works/pi-ai";
 import { randomUUID } from "node:crypto";
@@ -88,7 +89,7 @@ export async function runSubagent(tools: AgentTool<any, any>[], opts: SubagentRu
 		// One unsaved conversation per invocation, stable through every turn.
 		sessionId,
 		initialState: {
-			systemPrompt: opts.systemPrompt,
+			systemPrompt: withPortugueseInstructions(opts.systemPrompt),
 			model: engine.model,
 			thinkingLevel: engine.level,
 			tools,
